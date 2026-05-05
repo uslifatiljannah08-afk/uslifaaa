@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harapan Hijau dalam Estetika</title>
+    <style>
+        /* CSS Styling */
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f0f8ff; /* Baby Blue Light */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            color: #4a4a4a;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 182, 193, 0.4); /* Pink Soft Shadow */
+            border: 2px solid #ffb6c1;
+            max-width: 500px;
+            position: relative;
+        }
+
+        h1 {
+            color: #87cefa; /* Baby Blue */
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .visual-element {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            height: 50px;
+            position: relative;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.3s;
+            font-weight: bold;
+        }
+
+        #btn-mau {
+            background-color: #ffb6c1; /* Pink Soft */
+            color: white;
+        }
+
+        #btn-mau:hover {
+            background-color: #ff99aa;
+            transform: scale(1.1);
+        }
+
+        #btn-tidak {
+            background-color: #87cefa; /* Baby Blue */
+            color: white;
+            position: absolute;
+        }
+
+        #message-box {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background-color: #e0ffff;
+            border-left: 5px solid #ffb6c1;
+            border-radius: 10px;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Audio Visualizer Style (Speaker) */
+        .audio-control {
+            margin-top: 20px;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="visual-element">🥀</div>
+        <h1>Pulihkan Alam Kita?</h1>
+        <p id="main-text">Hutan gundul dan laut yang tercemar menanti tanganmu. Apakah kamu mau berjanji untuk mulai menjaga bumi hari ini?</p>
+
+        <div class="btn-container" id="area">
+            <button id="btn-mau" onclick="tampilkanPesan()">Mau</button>
+            <button id="btn-tidak" onmouseover="hindari()" onclick="hindari()">Tidak</button>
+        </div>
+
+        <div id="message-box">
+            <h3>Terima Kasih, Pahlawan! 🌿</h3>
+            <p>Satu langkah kecilmu (seperti mengurangi plastik atau menanam satu pohon) adalah nafas baru bagi bumi yang sedang terluka. Mari kita warnai kembali dunia dengan hijau!</p>
+        </div>
+
+        <div class="audio-control">
+            <p>🔊 Musik Latar: Suara Alam & Piano</p>
+            <audio controls loop>
+                <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+                Browser kamu tidak mendukung elemen audio.
+            </audio>
+        </div>
+    </div>
+
+    <script>
+        const btnTidak = document.getElementById('btn-tidak');
+        const messageBox = document.getElementById('message-box');
+        const mainText = document.getElementById('main-text');
+        const btnMau = document.getElementById('btn-mau');
+
+        function hindari() {
+            // Logika agar tombol "Tidak" berpindah posisi secara acak
+            const x = Math.random() * (window.innerWidth - btnTidak.offsetWidth - 50);
+            const y = Math.random() * (window.innerHeight - btnTidak.offsetHeight - 50);
+            
+            // Mengubah posisi tombol menjadi absolut terhadap layar agar bisa lari jauh
+            btnTidak.style.position = 'fixed';
+            btnTidak.style.left = x + 'px';
+            btnTidak.style.top = y + 'px';
+        }
+
+        function tampilkanPesan() {
+            // Sembunyikan tombol dan tampilkan pesan positif
+            document.querySelector('.btn-container').style.display = 'none';
+            mainText.style.display = 'none';
+            messageBox.style.display = 'block';
+            
+            // Mengubah background sedikit lebih cerah
+            document.body.style.backgroundColor = '#fff0f5'; 
+            document.querySelector('.visual-element').innerHTML = '🌸🌳';
+        }
+    </script>
+
+</body>
+</html>
